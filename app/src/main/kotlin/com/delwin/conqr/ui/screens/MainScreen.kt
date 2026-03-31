@@ -3,7 +3,7 @@ package com.delwin.conqr.ui.screens
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -22,7 +22,7 @@ import androidx.navigation.compose.rememberNavController
 
 sealed class Screen(val route: String, val title: String, val icon: androidx.compose.ui.graphics.vector.ImageVector) {
     object Home : Screen("home", "Home", Icons.Filled.Home)
-    object Map : Screen("favorite", "Map", Icons.Filled.Favorite)
+    object Map : Screen("map", "Map", Icons.Filled.Map)
     object Profile : Screen("profile", "Profile", Icons.Filled.Person)
 }
 

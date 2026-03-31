@@ -3,7 +3,8 @@ package com.delwin.conqr.ui.screens
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.EmojiFlags
+import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -22,13 +23,15 @@ import androidx.navigation.compose.rememberNavController
 
 sealed class Screen(val route: String, val title: String, val icon: androidx.compose.ui.graphics.vector.ImageVector) {
     object Home : Screen("home", "Home", Icons.Filled.Home)
-    object Map : Screen("map", "Map", Icons.Filled.Map)
+    object Map : Screen("map", "Conqr", Icons.Filled.EmojiFlags)
+    object Leaderboard : Screen("leaderboard", "Leaderboard", Icons.Filled.WorkspacePremium)
     object Profile : Screen("profile", "Profile", Icons.Filled.Person)
 }
 
 val items = listOf(
     Screen.Home,
     Screen.Map,
+    Screen.Leaderboard,
     Screen.Profile
 )
 
@@ -71,6 +74,9 @@ fun MainScreen() {
             }
             composable(Screen.Map.route) {
                 MapScreen()
+            }
+            composable(Screen.Leaderboard.route) {
+                LeaderboardScreen()
             }
             composable(Screen.Profile.route) {
                 ProfileScreen()

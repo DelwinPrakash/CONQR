@@ -1,3 +1,12 @@
+import java.util.Properties
+
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localProperties.load(localPropertiesFile.inputStream())
+}
+val mapbox_access_token = localProperties.getProperty("MAPBOX_ACCESS_TOKEN") ?: project.findProperty("MAPBOX_ACCESS_TOKEN") as String? ?: ""
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -16,6 +25,8 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
+
+        resValue("string", "mapbox_access_token", mapbox_access_token)
     }
 
     buildTypes {
@@ -57,8 +68,7 @@ dependencies {
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
-    
-    // MapLibre & Location
-    implementation("org.maplibre.gl:android-sdk:11.0.0")
-    implementation("com.google.android.gms:play-services-location:21.2.0")
+
+    implementation("com.mapbox.maps:android-ndk27:11.20.2")
+    implementation("com.mapbox.extension:maps-compose-ndk27:11.20.2")
 }
